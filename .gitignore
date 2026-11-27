@@ -1,8 +1,31 @@
+# Editors / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
+*.iml
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Logs / temp
+*.log
+tmp/
+
+# Gradle / Kotlin / IntelliJ Platform
 .gradle/
 build/
-.idea/
-.intellijPlatform/
-.kotlin/
 out/
-*.iml
-.DS_Store
+.kotlin/
+.intellijPlatform/
+
+# Secrets and local environment — never commit
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets.*

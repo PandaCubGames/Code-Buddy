@@ -40,6 +40,7 @@ You need JDK 21. Gradle downloads everything else.
 ./gradlew runIde        # sandbox IDE with the plugin installed
 ./gradlew test          # unit tests
 ./gradlew buildPlugin   # installable zip in build/distributions/
+./gradlew ktlintCheck   # formatting and lint (ktlintFormat fixes most of it)
 ./gradlew verifyPlugin  # API compatibility check against IDEA and Rider
 ```
 
@@ -62,8 +63,9 @@ To add a reaction: add a value to `BuddyMood`, add its SVG to every skin, feed t
 
 ## Contributing
 
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first; it covers the
-licensing rules.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. It covers the branch workflow, the commit message format, the automatic checks, and the licensing rules.
+
+For now, only the owner changes the version manually. Release tags and Marketplace uploads require explicit owner approval; see [the release rules](CONTRIBUTING.md#versioning-and-releases).
 
 ## License
 
