@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 PandaCubGames -->
+  <circle cx="64" cy="52" r="50" fill="#FA408E"/>
+  <path d="M52 9q4 3 6 0l2 3 2-3q2 3 6 0q-1 6 -5 6q-2 0 -3 2q-1-2 -3-2q-4 0 -5-6z" fill="#0F0B23"/>
+  <circle cx="30" cy="30" r="15" fill="#0F0B23"/>
+  <circle cx="30" cy="31" r="8.5" fill="#5B2188"/>
+  <circle cx="98" cy="30" r="15" fill="#0F0B23"/>
+  <circle cx="98" cy="31" r="8.5" fill="#5B2188"/>
+  <ellipse cx="64" cy="60" rx="46" ry="40" fill="#FCF7FA" stroke="#0F0B23" stroke-width="4"/>
+  <ellipse cx="44" cy="58" rx="11" ry="14" transform="rotate(20 44 58)" fill="#0F0B23"/>
+  <ellipse cx="84" cy="58" rx="11" ry="14" transform="rotate(-20 84 58)" fill="#0F0B23"/>
+  <circle cx="44" cy="57" r="6" fill="#E58AF7"/><circle cx="45" cy="58" r="2.4" fill="#0F0B23"/><circle cx="42" cy="55" r="1.3" fill="#fff"/><path d="M35 46L53 46L53 58L35 52z" fill="#0F0B23"/>
+  <circle cx="84" cy="57" r="6" fill="#E58AF7"/><circle cx="83" cy="58" r="2.4" fill="#0F0B23"/><circle cx="86" cy="55" r="1.3" fill="#fff"/><path d="M93 46L75 46L75 58L93 52z" fill="#0F0B23"/>
+  <ellipse cx="64" cy="71" rx="6" ry="4" fill="#0F0B23"/>
+  <path d="M51 76q13 4 26 0q-2 13 -13 13t-13 -13z" fill="#0F0B23"/><ellipse cx="64" cy="86" rx="6" ry="3" fill="#FA408E"/><path d="M55 77.5l3 7 3-6zM67 78.5l3 6 3-7z" fill="#fff"/>
+  <path d="M2 80L30 100L22 112L4 112z" fill="#FA408E" stroke="#0F0B23" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M126 80L98 100L106 112L124 112z" fill="#FA408E" stroke="#0F0B23" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="4" y="106" width="120" height="18" rx="6" fill="#5B2188" stroke="#0F0B23" stroke-width="4"/>
+  <circle cx="64" cy="115" r="6" fill="#FA408E" stroke="#0F0B23" stroke-width="2.5"/><circle cx="62" cy="113" r="1.6" fill="#fff" opacity=".7"/>
+  <ellipse cx="24" cy="86" rx="13" ry="10" fill="#0F0B23" stroke="#fff" stroke-width="2"/>
+  <ellipse cx="104" cy="103" rx="13" ry="10" fill="#0F0B23" stroke="#fff" stroke-width="2"/>
+  <path d="M6 74l6 4M10 64l5 6" stroke="#E58AF7" stroke-width="3" stroke-linecap="round"/>
+</svg>
