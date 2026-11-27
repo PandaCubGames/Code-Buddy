@@ -33,8 +33,9 @@ private const val TAP_HOLD_MS = 1500
  * Every method must be called on the UI thread.
  */
 @Service(Service.Level.PROJECT)
-class BuddyOverlay(private val project: Project) : Disposable {
-
+class BuddyOverlay(
+    private val project: Project,
+) : Disposable {
     private val options get() = BuddySettings.options()
 
     private var layeredPane: JLayeredPane? = null
@@ -43,14 +44,16 @@ class BuddyOverlay(private val project: Project) : Disposable {
 
     private var tapping = false
     private var tapToggle = false
-    private val tapTimer = Timer(TAP_HOLD_MS) {
-        tapping = false
-        updateIcon()
-    }.apply { isRepeats = false }
+    private val tapTimer =
+        Timer(TAP_HOLD_MS) {
+            tapping = false
+            updateIcon()
+        }.apply { isRepeats = false }
 
-    private val resizeListener = object : ComponentAdapter() {
-        override fun componentResized(e: ComponentEvent) = place()
-    }
+    private val resizeListener =
+        object : ComponentAdapter() {
+            override fun componentResized(e: ComponentEvent) = place()
+        }
 
     /** Re-reads the settings: shows, hides, resizes and repositions as needed. */
     fun refresh() {
@@ -64,10 +67,11 @@ class BuddyOverlay(private val project: Project) : Disposable {
         val pane = frame.rootPane?.layeredPane ?: return
 
         val sizePx = JBUI.scale(options.sizeDip)
-        val buddy = JLabel().apply {
-            setSize(sizePx, sizePx)
-            cursor = Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR)
-        }
+        val buddy =
+            JLabel().apply {
+                setSize(sizePx, sizePx)
+                cursor = Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR)
+            }
         installDragging(buddy, pane)
 
         layeredPane = pane
@@ -109,19 +113,22 @@ class BuddyOverlay(private val project: Project) : Disposable {
         val buddy = label ?: return
         val moods = project.service<BuddyMoodService>()
         val mood = moods.mood
-        val frame = when {
-            !tapping -> mood.frame
-            tapToggle -> TAP_FRAME_1
-            else -> TAP_FRAME_2
-        }
+        val frame =
+            when {
+                !tapping -> mood.frame
+                tapToggle -> TAP_FRAME_1
+                else -> TAP_FRAME_2
+            }
         buddy.icon = icons.getOrPut(frame) { loadIcon(frame) }
-        buddy.toolTipText = listOfNotNull("Code Buddy", moods.projectKind.label?.let { "$it project" }, mood.label)
-            .joinToString(" · ")
+        buddy.toolTipText =
+            listOfNotNull("Code Buddy", moods.projectKind.label?.let { "$it project" }, mood.label)
+                .joinToString(" · ")
     }
 
     private fun loadIcon(frame: String): Icon {
-        val raw = runCatching { IconLoader.getIcon(options.skin.framePath(frame), BuddyOverlay::class.java) }
-            .getOrDefault(AllIcons.General.Information)
+        val raw =
+            runCatching { IconLoader.getIcon(options.skin.framePath(frame), BuddyOverlay::class.java) }
+                .getOrDefault(AllIcons.General.Information)
         val scale = JBUI.scale(options.sizeDip).toFloat() / max(1, raw.iconHeight)
         return IconUtil.scale(raw, null, scale)
     }
@@ -137,25 +144,29 @@ class BuddyOverlay(private val project: Project) : Disposable {
         buddy.setLocation(x.coerceIn(0, maxX), y.coerceIn(0, maxY))
     }
 
-    private fun installDragging(buddy: JLabel, pane: JLayeredPane) {
-        val handler = object : MouseAdapter() {
-            private var grabX = 0
-            private var grabY = 0
+    private fun installDragging(
+        buddy: JLabel,
+        pane: JLayeredPane,
+    ) {
+        val handler =
+            object : MouseAdapter() {
+                private var grabX = 0
+                private var grabY = 0
 
-            override fun mousePressed(e: MouseEvent) {
-                grabX = e.x
-                grabY = e.y
-            }
+                override fun mousePressed(e: MouseEvent) {
+                    grabX = e.x
+                    grabY = e.y
+                }
 
-            override fun mouseDragged(e: MouseEvent) {
-                val point = SwingUtilities.convertPoint(buddy, e.point, pane)
-                val x = (point.x - grabX).coerceIn(0, max(0, pane.width - buddy.width))
-                val y = (point.y - grabY).coerceIn(0, max(0, pane.height - buddy.height))
-                buddy.setLocation(x, y)
-                options.xDip = JBUI.unscale(x)
-                options.yDip = JBUI.unscale(y)
+                override fun mouseDragged(e: MouseEvent) {
+                    val point = SwingUtilities.convertPoint(buddy, e.point, pane)
+                    val x = (point.x - grabX).coerceIn(0, max(0, pane.width - buddy.width))
+                    val y = (point.y - grabY).coerceIn(0, max(0, pane.height - buddy.height))
+                    buddy.setLocation(x, y)
+                    options.xDip = JBUI.unscale(x)
+                    options.yDip = JBUI.unscale(y)
+                }
             }
-        }
         buddy.addMouseListener(handler)
         buddy.addMouseMotionListener(handler)
     }

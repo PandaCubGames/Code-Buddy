@@ -9,9 +9,13 @@ package com.pandacubgames.codebuddy
  *
  * To add a skin: add a value here and a folder with the same frame names.
  */
-enum class BuddySkin(val id: String, val displayName: String) {
+enum class BuddySkin(
+    val id: String,
+    val displayName: String,
+) {
     PANDA("panda", "Panda Cub"),
-    PANDRACULA("pandracula", "Pandracula");
+    PANDRACULA("pandracula", "Pandracula"),
+    ;
 
     fun framePath(frame: String): String = "/buddy/$id/$frame.svg"
 

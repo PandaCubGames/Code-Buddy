@@ -10,7 +10,10 @@ package com.pandacubgames.codebuddy
  * To add a reaction: add a value here, add `<frame>.svg` to every skin folder,
  * and make [BuddyMoodService.mood] return it.
  */
-enum class BuddyMood(val frame: String, val label: String) {
+enum class BuddyMood(
+    val frame: String,
+    val label: String,
+) {
     IDLE("idle", "idle"),
     RUNNING("running", "app running"),
     DEBUGGING("debugging", "debugging"),

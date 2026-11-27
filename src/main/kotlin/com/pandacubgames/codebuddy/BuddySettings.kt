@@ -18,7 +18,6 @@ const val MAX_SIZE_DIP = 512
 @Service(Service.Level.APP)
 @State(name = "CodeBuddySettings", storages = [Storage("codeBuddy.xml")])
 class BuddySettings : SimplePersistentStateComponent<BuddySettings.Options>(Options()) {
-
     class Options : BaseState() {
         var visible by property(true)
         var sizeDip by property(DEFAULT_SIZE_DIP)

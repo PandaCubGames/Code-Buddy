@@ -22,22 +22,29 @@ import com.intellij.xdebugger.XDebugSessionListener
 import com.intellij.xdebugger.XDebuggerManagerListener
 
 /** Editor actions that count as "typing" even though no character is typed. */
-private val TAP_ACTIONS = setOf(
-    IdeActions.ACTION_EDITOR_BACKSPACE,
-    IdeActions.ACTION_EDITOR_DELETE,
-    IdeActions.ACTION_EDITOR_ENTER,
-    IdeActions.ACTION_EDITOR_TAB,
-    IdeActions.ACTION_EDITOR_PASTE,
-)
+private val TAP_ACTIONS =
+    setOf(
+        IdeActions.ACTION_EDITOR_BACKSPACE,
+        IdeActions.ACTION_EDITOR_DELETE,
+        IdeActions.ACTION_EDITOR_ENTER,
+        IdeActions.ACTION_EDITOR_TAB,
+        IdeActions.ACTION_EDITOR_PASTE,
+    )
 
 /** Typed characters and the editing keys above make the buddy of that project tap. */
 class TypingListener : AnActionListener {
-
-    override fun beforeEditorTyping(c: Char, dataContext: DataContext) {
+    override fun beforeEditorTyping(
+        c: Char,
+        dataContext: DataContext,
+    ) {
         tap(CommonDataKeys.PROJECT.getData(dataContext))
     }
 
-    override fun afterActionPerformed(action: AnAction, event: AnActionEvent, result: AnActionResult) {
+    override fun afterActionPerformed(
+        action: AnAction,
+        event: AnActionEvent,
+        result: AnActionResult,
+    ) {
         if (ActionManager.getInstance().getId(action) in TAP_ACTIONS) tap(event.project)
     }
 
@@ -48,9 +55,14 @@ class TypingListener : AnActionListener {
 }
 
 /** Anything started from the IDE with Run, Debug, Profile and so on. */
-class RunListener(private val project: Project) : ExecutionListener {
-
-    override fun processStarted(executorId: String, env: ExecutionEnvironment, handler: ProcessHandler) {
+class RunListener(
+    private val project: Project,
+) : ExecutionListener {
+    override fun processStarted(
+        executorId: String,
+        env: ExecutionEnvironment,
+        handler: ProcessHandler,
+    ) {
         project.service<BuddyMoodService>().processStarted(handler)
     }
 
@@ -65,17 +77,22 @@ class RunListener(private val project: Project) : ExecutionListener {
 }
 
 /** Debug sessions, including ones attached to an already running process. */
-class DebugListener(private val project: Project) : XDebuggerManagerListener {
-
+class DebugListener(
+    private val project: Project,
+) : XDebuggerManagerListener {
     override fun processStarted(debugProcess: XDebugProcess) {
         val session: XDebugSession = debugProcess.session
         val moods = project.service<BuddyMoodService>()
         moods.debugStarted(session)
-        session.addSessionListener(object : XDebugSessionListener {
-            override fun sessionPaused() = moods.debugPaused(session)
-            override fun sessionResumed() = moods.debugResumed(session)
-            override fun sessionStopped() = moods.debugStopped(session)
-        })
+        session.addSessionListener(
+            object : XDebugSessionListener {
+                override fun sessionPaused() = moods.debugPaused(session)
+
+                override fun sessionResumed() = moods.debugResumed(session)
+
+                override fun sessionStopped() = moods.debugStopped(session)
+            },
+        )
     }
 
     override fun processStopped(debugProcess: XDebugProcess) {

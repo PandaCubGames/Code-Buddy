@@ -12,7 +12,6 @@ import com.intellij.ui.dsl.builder.bindSelected
 import com.intellij.ui.dsl.builder.panel
 
 class BuddyConfigurable : BoundConfigurable("Code Buddy") {
-
     override fun createPanel(): DialogPanel {
         val options = BuddySettings.options()
         return panel {
