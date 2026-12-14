@@ -24,6 +24,9 @@ class BuddyMoodService(
     private val pausedSessions = ConcurrentHashMap.newKeySet<XDebugSession>()
 
     @Volatile
+    private var reviewing = false
+
+    @Volatile
     var projectKind: ProjectKind = ProjectKind.OTHER
         set(value) {
             field = value
@@ -33,12 +36,17 @@ class BuddyMoodService(
     /** The most urgent thing wins. */
     val mood: BuddyMood
         get() =
-            when {
-                pausedSessions.isNotEmpty() -> BuddyMood.PAUSED
-                debugSessions.isNotEmpty() -> BuddyMood.DEBUGGING
-                runningProcesses.isNotEmpty() -> BuddyMood.RUNNING
-                else -> BuddyMood.IDLE
-            }
+            moodFor(
+                pausedSessions.isNotEmpty(),
+                debugSessions.isNotEmpty(),
+                reviewing,
+                runningProcesses.isNotEmpty(),
+            )
+
+    fun reviewChanged(open: Boolean) {
+        if (reviewing == open) return
+        change { reviewing = open }
+    }
 
     fun processStarted(handler: ProcessHandler) = change { runningProcesses.add(handler) }
 

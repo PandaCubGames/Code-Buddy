@@ -23,3 +23,18 @@ enum class BuddyMood(
 
 const val TAP_FRAME_1 = "tap1"
 const val TAP_FRAME_2 = "tap2"
+
+/** The most urgent mood that applies: paused, debugging, reviewing, running, else idle. */
+fun moodFor(
+    paused: Boolean,
+    debugging: Boolean,
+    reviewing: Boolean,
+    running: Boolean,
+): BuddyMood =
+    when {
+        paused -> BuddyMood.PAUSED
+        debugging -> BuddyMood.DEBUGGING
+        reviewing -> BuddyMood.REVIEWING
+        running -> BuddyMood.RUNNING
+        else -> BuddyMood.IDLE
+    }
