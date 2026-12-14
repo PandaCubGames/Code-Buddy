@@ -11,45 +11,45 @@ The plugin SHALL have a `REVIEWING` mood whose frame is `reviewing`, and every s
 - **WHEN** `BuddyMood.REVIEWING.frame` is read
 - **THEN** it is `"reviewing"`
 
-### Requirement: Review tool window visible means reviewing
-The plugin SHALL treat a project as under review while the GitHub `Pull Requests` tool window or the GitLab `Merge Requests` tool window of that project is visible.
-
-#### Scenario: Pull Requests tool window shown
-- **WHEN** the visible tool window ids of a project contain `Pull Requests`
-- **THEN** the review detector reports that a review is open
-
-#### Scenario: Merge Requests tool window shown
-- **WHEN** the visible tool window ids of a project contain `Merge Requests`
-- **THEN** the review detector reports that a review is open
-
-#### Scenario: Other tool windows only
-- **WHEN** the visible tool window ids of a project are `Project`, `Commit` and `Terminal`
-- **THEN** the review detector reports that no review is open
-
 ### Requirement: Selected review file means reviewing
-The plugin SHALL treat a project as under review while any selected editor tab of that project shows a file whose file system protocol is `ghpr` (GitHub pull request) or `gitlabmr` (GitLab merge request), even if the review tool window is hidden.
+The plugin SHALL treat a project as under review while any selected editor tab of that project shows a file whose file system protocol is `ghpr` (GitHub pull request) or `gitlabmr` (GitLab merge request), such as a pull request's diff or timeline.
 
-#### Scenario: Pull request diff selected
-- **WHEN** no review tool window is visible and a selected file has protocol `ghpr`
+#### Scenario: Pull request file selected
+- **WHEN** a selected file has protocol `ghpr`
 - **THEN** the review detector reports that a review is open
 
 #### Scenario: Merge request file selected
-- **WHEN** no review tool window is visible and a selected file has protocol `gitlabmr`
+- **WHEN** a selected file has protocol `gitlabmr`
 - **THEN** the review detector reports that a review is open
 
 #### Scenario: Ordinary source file selected
-- **WHEN** no review tool window is visible and every selected file has protocol `file`
+- **WHEN** every selected file has protocol `file`
 - **THEN** the review detector reports that no review is open
 
-### Requirement: Leaving the review ends the reaction
-The plugin SHALL leave the reviewing mood as soon as no review tool window is visible and no review file is selected.
+#### Scenario: Nothing selected
+- **WHEN** no file is selected
+- **THEN** the review detector reports that no review is open
 
-#### Scenario: Review tool window hidden
-- **WHEN** a review was open only because `Pull Requests` was visible, and the tool window becomes hidden
-- **THEN** the mood service no longer reports `REVIEWING`
+### Requirement: Review tool window alone is not reviewing
+The plugin SHALL NOT treat a project as under review only because the GitHub `Pull Requests` or GitLab `Merge Requests` tool window is visible. Only an open pull request or merge request tab counts.
+
+#### Scenario: Review tool window open without a review tab
+- **WHEN** the `Pull Requests` tool window is visible and every selected file has protocol `file`
+- **THEN** the review detector reports that no review is open, because its only input is the protocols of the selected files
+
+#### Scenario: No tool window listener registered
+- **WHEN** `META-INF/plugin.xml` is read
+- **THEN** it registers no `ToolWindowManagerListener` for the review reaction
+
+### Requirement: Leaving the review ends the reaction
+The plugin SHALL leave the reviewing mood as soon as no selected editor tab is a review file.
 
 #### Scenario: Review file closed
-- **WHEN** a review was open only because a `ghpr` file was selected, and that file is closed or another ordinary file is selected
+- **WHEN** a review was open because a `ghpr` file was selected, and that file is closed
+- **THEN** the mood service no longer reports `REVIEWING`
+
+#### Scenario: Ordinary file selected after a review file
+- **WHEN** a review was open because a `gitlabmr` file was selected, and an ordinary file becomes the only selected file
 - **THEN** the mood service no longer reports `REVIEWING`
 
 ### Requirement: Mood priority
@@ -75,7 +75,7 @@ The mood service SHALL rank moods from most to least urgent as `PAUSED`, `DEBUGG
 The plugin SHALL load and keep its other reactions working in an IDE where the GitHub plugin, the GitLab plugin or both are missing or disabled, and SHALL NOT reference any class from those plugins.
 
 #### Scenario: No review plugins present
-- **WHEN** neither review tool window id is ever visible and no `ghpr` or `gitlabmr` file is ever selected
+- **WHEN** no `ghpr` or `gitlabmr` file is ever selected
 - **THEN** the mood service never reports `REVIEWING` and the other moods behave as before
 
 #### Scenario: Plugin descriptor has no hard dependency on review plugins
