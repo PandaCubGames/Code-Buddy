@@ -1,0 +1,18 @@
+## 1. Typing speed meter
+
+- [ ] 1.1 Add `src/main/kotlin/com/pandacubgames/codebuddy/TypingSpeed.kt` (SPDX header) with `const val SPEED_WINDOW_MS = 10_000L` and `class TypingSpeedMeter(private val clock: () -> Long = System::currentTimeMillis)` exposing `fun record()`, `fun wordsPerMinute(): Int` (keystrokes in the last `SPEED_WINDOW_MS` / 5 × 60 000 / `SPEED_WINDOW_MS`, rounded down) and `fun reset()`. Keep timestamps in an `ArrayDeque<Long>` and drop entries older than the window on every call. Add `src/test/kotlin/com/pandacubgames/codebuddy/TypingSpeedMeterTest.kt` with a fake clock: 50 keystrokes inside 10 s gives 60; no keystrokes gives 0; keystrokes older than 10 s give 0; `reset()` gives 0.
+
+## 2. Speed frames in skins
+
+- [ ] 2.1 In `TypingSpeed.kt` add `const val MAX_SPEED_WPM = 300`, `fun speedFrameName(wpm: Int): String = "${wpm}_wpm"` and `fun pickSpeedFrame(wpm: Int, thresholds: List<Int>): String?` returning the frame name of the largest threshold `<= wpm`, or `null`. Add `PickSpeedFrameTest.kt`: thresholds [10, 15] with 12 → `10_wpm`, 15 → `15_wpm`, 40 → `15_wpm`, 9 → null; empty list → null.
+- [ ] 2.2 In `BuddySkin.kt` add `fun speedThresholds(exists: (String) -> Boolean): List<Int>` that returns, ascending, every `n` in `1..MAX_SPEED_WPM` for which `exists(framePath(speedFrameName(n)))` is true, and a lazily cached `val speedThresholds: List<Int>` that uses `BuddySkin::class.java.getResource(path) != null`. Do not change `ALL_FRAMES`. Add `BuddySkinSpeedTest.kt` (new file, so `BuddySkinTest` is untouched): a fake `exists` that knows `/buddy/panda/10_wpm.svg` and `/buddy/panda/15_wpm.svg` gives [10, 15]; a fake that knows nothing gives []; a fake that knows `/buddy/panda/0_wpm.svg` and `/buddy/panda/fast_wpm.svg` gives [].
+
+## 3. Wire it into the buddy
+
+- [ ] 3.1 In `BuddyOverlay.kt` add a `TypingSpeedMeter` field and change `fun tap()` to `fun tap(countsForSpeed: Boolean = true)`, which calls `meter.record()` when `countsForSpeed` is true before the existing tap logic. In `updateIcon()`, while `tapping`, use `pickSpeedFrame(meter.wordsPerMinute(), options.skin.speedThresholds)` when it is non-null, otherwise the existing `tap1`/`tap2` choice. Call `meter.reset()` in `detach()`. Extract the frame choice into a pure top-level function `chooseFrame(tapping: Boolean, tapToggle: Boolean, mood: BuddyMood, speedFrame: String?): String` in `BuddyOverlay.kt` and add `ChooseFrameTest.kt`: not tapping → mood frame even with a speed frame; tapping with a speed frame → that frame; tapping without one → `tap1` or `tap2` by `tapToggle`.
+- [ ] 3.2 In `Listeners.kt`, make `TypingListener` call `tap(project, countsForSpeed = false)` for `IdeActions.ACTION_EDITOR_PASTE` and `countsForSpeed = true` for typed characters and the other editing keys. Covered by the scenarios in 1.1 and 3.1; run `./gradlew test` and confirm every existing test still passes unchanged.
+
+## 4. Docs and checks
+
+- [ ] 4.1 Update `README.md` (frame table: optional `<N>_wpm.svg` speed frames and how they are picked; skin section: "the six required frames, plus optional speed frames"), `CONTRIBUTING.md` and the matching sentence in `AGENTS.md` ("Every skin ships every required frame; speed frames are optional"), in the same commit, and add an entry under Unreleased in `CHANGELOG.md` without changing the version.
+- [ ] 4.2 Run `./gradlew ktlintCheck`, `./gradlew buildPlugin` and `./gradlew test`. Manual check in `./gradlew runIde` with a temporary local skin folder holding `10_wpm.svg` (not committed): slow typing shows tap1/tap2, faster typing shows the speed frame, stopping returns to idle. Record the manual check as its own commit if it changes no files.
