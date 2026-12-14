@@ -10,7 +10,7 @@ Today the only skins are the ones compiled into the plugin (`BuddySkin` enum plu
 - The **Skin** combo box lists the built-in skins first, then the custom skins in name order.
 - A saved custom skin whose folder disappears falls back to the default skin, the same way an unknown built-in id does today.
 - If one frame of a custom skin can't be loaded at draw time, that frame falls back to the default skin's frame, so the buddy never disappears.
-- README and CHANGELOG describe how to make a custom skin.
+- A new guide, `docs/custom-skins.md`, linked from the README, explains how to make a custom skin and includes a ready-to-copy prompt that anyone can paste into an AI chat to get the six frames for a new character, already in the right names, size and format. README and CHANGELOG mention the feature.
 - No change to the built-in skins, their files or the `BuddySkin` enum. No existing test changes.
 
 ## Capabilities
@@ -26,8 +26,9 @@ _None. There are no specs in `openspec/specs/` yet, and the built-in skin behavi
 ## Impact
 
 - **Code (new):** `CustomSkinScanner.kt` (pure scan logic), `SkinChoice.kt` (built-in or custom skin, plus resolving a saved id), `CustomSkinService.kt` (application service holding the latest scan).
+- **Docs (new):** `docs/custom-skins.md` with the guide and the AI prompt.
 - **Code (changed):** `BuddySettings.kt` (new `customSkinsFolder` option), `BuddyConfigurable.kt` (folder field, skin list from `SkinChoice`, scan summary), `BuddyOverlay.kt` (loads frames through `SkinChoice`), `BuddyStartup.kt` (first scan), `plugin.xml` (description text only).
-- **Tests (new):** `CustomSkinScannerTest`, `SkinChoiceTest`, `ScanOnceTest`, `BuddySettingsTest`. Existing `BuddySkinTest` and `ProjectKindTest` stay as they are.
+- **Tests (new):** `CustomSkinScannerTest`, `SkinChoiceTest`, `ScanOnceTest`, `BuddySettingsTest`, `CustomSkinDocsTest`. Existing `BuddySkinTest` and `ProjectKindTest` stay as they are.
 - **APIs:** only public, stable IntelliJ Platform APIs available in 2024.3 and still public in current builds: `TextFieldWithBrowseButton.addBrowseFolderListener(Project?, FileChooserDescriptor)`, `FileChooserDescriptorFactory.createSingleFolderDescriptor()`, `FileChooserDescriptor.withTitle`, Kotlin UI DSL `cell`, `comboBox(ComboBoxModel, renderer)`, `bindText(getter, setter)`, `bindItem`, `comment`, and `IconLoader.findIcon(URL, Boolean)`. The plugin keeps depending only on `com.intellij.modules.platform`, so Rider, IntelliJ IDEA and the others keep working.
 - **Settings file:** `codeBuddy.xml` gains one optional value. Old settings files load unchanged; no migration.
 - **Rules:** artwork bundled with the plugin is unchanged, and the plugin still makes no network calls. Custom skins are the user's own local files, not bundled content.

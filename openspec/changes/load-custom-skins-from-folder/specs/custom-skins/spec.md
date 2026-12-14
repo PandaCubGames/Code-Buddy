@@ -125,3 +125,18 @@ The custom skins folder SHALL be scanned once per IDE session before the first b
 
 - **WHEN** a complete subfolder is added to the folder and the user presses Apply on the settings page
 - **THEN** the new skin appears in the skin list without restarting the IDE
+
+### Requirement: Docs give a ready-to-copy AI prompt for a new character
+
+The repository SHALL include `docs/custom-skins.md`, linked from `README.md`, with a guide to making a custom skin and a ready-to-copy prompt for an AI chat. The prompt SHALL name every frame file in `ALL_FRAMES`, ask for SVG files with `viewBox="0 0 128 128"`, forbid external references, and show the one-subfolder-per-character layout.
+
+#### Scenario: Prompt names every frame
+
+- **WHEN** the test reads `docs/custom-skins.md`
+- **THEN** it contains `<frame>.svg` for every frame in `ALL_FRAMES`
+- **AND** it contains `viewBox="0 0 128 128"`
+
+#### Scenario: README links the guide
+
+- **WHEN** the test reads `README.md`
+- **THEN** it contains a link to `docs/custom-skins.md`
