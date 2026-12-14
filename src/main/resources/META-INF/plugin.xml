@@ -34,6 +34,8 @@
                   topic="com.intellij.execution.ExecutionListener"/>
         <listener class="com.pandacubgames.codebuddy.DebugListener"
                   topic="com.intellij.xdebugger.XDebuggerManagerListener"/>
+        <listener class="com.pandacubgames.codebuddy.ReviewEditorListener"
+                  topic="com.intellij.openapi.fileEditor.FileEditorManagerListener"/>
     </projectListeners>
 
     <actions>
