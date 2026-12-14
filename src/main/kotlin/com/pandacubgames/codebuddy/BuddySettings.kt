@@ -29,6 +29,9 @@ class BuddySettings : SimplePersistentStateComponent<BuddySettings.Options>(Opti
         /** A [BuddySkin.id]; stored as text so an unknown or removed skin falls back to the default. */
         var skinId by string(BuddySkin.DEFAULT.id)
 
+        /** Folder whose subfolders are extra skins; empty means none. */
+        var customSkinsFolder by string("")
+
         var skin: BuddySkin
             get() = BuddySkin.byId(skinId)
             set(value) {

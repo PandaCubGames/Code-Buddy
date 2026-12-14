@@ -1,6 +1,6 @@
 ## 1. Settings value
 
-- [ ] 1.1 In `src/main/kotlin/com/pandacubgames/codebuddy/BuddySettings.kt`, add `var customSkinsFolder by string("")` to `BuddySettings.Options`, with the KDoc "Folder whose subfolders are extra skins; empty means none." Leave `skinId` and `skin` unchanged. Add the new test file `src/test/kotlin/com/pandacubgames/codebuddy/BuddySettingsTest.kt` (SPDX header) with test `` `custom skins folder is empty by default` `` asserting `BuddySettings.Options().customSkinsFolder.isNullOrEmpty()`. Commit: `feat(settings): add the custom skins folder setting`.
+- [x] 1.1 In `src/main/kotlin/com/pandacubgames/codebuddy/BuddySettings.kt`, add `var customSkinsFolder by string("")` to `BuddySettings.Options`, with the KDoc "Folder whose subfolders are extra skins; empty means none." Leave `skinId` and `skin` unchanged. Add the new test file `src/test/kotlin/com/pandacubgames/codebuddy/BuddySettingsTest.kt` (SPDX header) with test `` `custom skins folder is empty by default` `` asserting `BuddySettings.Options().customSkinsFolder.isNullOrEmpty()`. Commit: `feat(settings): add the custom skins folder setting`.
 
 ## 2. Skin model
 
