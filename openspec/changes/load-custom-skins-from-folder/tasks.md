@@ -15,7 +15,7 @@
 ## 4. Scan service and startup
 
 - [x] 4.1 Create `src/main/kotlin/com/pandacubgames/codebuddy/CustomSkinService.kt`: an `@Service(Service.Level.APP)` class as in `design.md` Decision 3 (`lastScan` volatile with a private setter, `rescan()`, `ensureScanned()` guarded by an `AtomicBoolean`, `skins`). Split the logic so it can be tested without an application: put the once-only guard in a small plain class `ScanOnce(private val scan: () -> ScanResult)` with `fun ensure(): ScanResult` and `fun rerun(): ScanResult`, and have the service delegate to it with `scan = { CustomSkinScanner.scan(BuddySettings.options().customSkinsFolder) }`. Add `src/test/kotlin/com/pandacubgames/codebuddy/ScanOnceTest.kt` with tests `` `ensure scans only once` `` and `` `rerun always scans again and replaces the result` ``. Commit: `feat(skins): keep the latest custom skin scan in an app service`.
-- [ ] 4.2 In `BuddyStartup.execute`, call `service<CustomSkinService>().ensureScanned()` before `withContext(Dispatchers.EDT)`. No test needed beyond 4.1's (it needs a running IDE); check it in task 7.1. Commit: `feat(skins): scan custom skins when the IDE starts`.
+- [x] 4.2 In `BuddyStartup.execute`, call `service<CustomSkinService>().ensureScanned()` before `withContext(Dispatchers.EDT)`. No test needed beyond 4.1's (it needs a running IDE); check it in task 7.1. Commit: `feat(skins): scan custom skins when the IDE starts`.
 
 ## 5. Drawing custom skins
 
