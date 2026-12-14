@@ -29,6 +29,11 @@ The tooltip also says whether the project is a Unity or Godot project.
 Pick one under **Settings | Appearance & Behavior | Code Buddy**. To add a skin, add a value to
 `BuddySkin` and a folder with the same six frame names.
 
+You can also add your own characters without touching the plugin: pick a folder in the settings
+and every subfolder with the six frame files becomes a skin. See
+[docs/custom-skins.md](docs/custom-skins.md) for the folder layout and a ready-to-copy AI prompt
+that makes the six frames for you.
+
 Drag the cub to move it, toggle it with **View | Show Code Buddy**, and resize it under
 **Settings | Appearance & Behavior | Code Buddy**.
 
