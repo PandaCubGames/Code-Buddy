@@ -15,6 +15,7 @@ IDEs from 2024.3 on.
 | Typing, backspace, delete, enter, tab, paste | `tap1.svg` / `tap2.svg`, alternating |
 | A process started from the IDE is running | `running.svg` |
 | A debug session is active | `debugging.svg` |
+| A pull request or merge request is open in the editor | `reviewing.svg` |
 | The debugger is paused on a breakpoint | `paused.svg` |
 
 The tooltip also says whether the project is a Unity or Godot project.

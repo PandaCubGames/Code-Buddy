@@ -7,6 +7,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Reviewing reaction: the buddy puts on glasses while a GitHub pull request or GitLab merge request is open in the IDE.
 - Plugin base: a character drawn on top of the IDE window that reacts to typing, running processes, debug sessions and breakpoint pauses, and detects Unity and Godot projects.
 - Skins: Panda Cub and Pandracula, selectable in the settings.
 - License: GPL-3.0-or-later (`LICENSE`, SPDX headers), license rules for dependencies and bundled content, and `ATTRIBUTION.md`.
