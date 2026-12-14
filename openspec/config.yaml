@@ -34,6 +34,9 @@ rules:
     - Every task that adds a feature names the new tests to add for it, in the same task or the same task group.
     - Every task that fixes a bug includes a regression test, and says to check that the test fails before the fix.
     - "No task may change, skip, @Ignore or delete an existing test."
+    - "Every change that affects custom characters (frame names or the list of frames, what a frame shows, animation, frame size, viewBox or format, the skin folder layout, the scan rules or the custom skins setting) includes a task that updates the AI prompt in docs/custom-skins.md in the same branch (AGENTS.md §0)."
+  proposal:
+    - "If the change affects custom characters (frames, animation, frame size or format, skin folder layout, scan rules), say under Impact that the AI prompt in docs/custom-skins.md is updated (AGENTS.md §0)."
 
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.

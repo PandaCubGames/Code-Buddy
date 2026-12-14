@@ -144,6 +144,7 @@ Agents may create an annotated, signed release tag only after the owner explicit
 - **Stay out of the way:** the character never blocks the editor or steals focus, and can always be hidden. Touch Swing components only on the UI thread.
 - **Self-contained:** artwork and other assets are bundled in the plugin. Don't download anything at runtime or make network calls.
 - **Reactions and skins:** a new reaction or skin must not require changes to existing ones. Every skin ships every frame.
+- **Custom characters AI prompt:** if your change touches frame names, the list of frames, animation, frame size or format, the skin folder layout or the custom skins rules, update the AI prompt in `docs/custom-skins.md` in the same pull request. See `AGENTS.md` §0.
 
 ## Licensing
 

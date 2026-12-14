@@ -59,7 +59,9 @@ To try the zip in your own IDE: **Settings | Plugins | gear icon | Install Plugi
 | `ProjectKind.kt` | Unity / Godot project detection |
 
 To add a reaction: add a value to `BuddyMood`, add its SVG to every skin, feed the state into
-`BuddyMoodService` from a new listener, and register that listener in `plugin.xml`.
+`BuddyMoodService` from a new listener, and register that listener in `plugin.xml`. Any change to
+the frames, how they animate or the skin folder layout also updates the AI character prompt in
+`docs/custom-skins.md`.
 
 ## Contributing
 

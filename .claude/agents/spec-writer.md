@@ -23,4 +23,5 @@ A cheaper model will implement your tasks without redesigning anything. So:
 ## Rules
 - Never edit files under `src/`, the Gradle build files or CI files. Only write inside `openspec/`.
 - Respect `AGENTS.md`: Kotlin, public IntelliJ Platform APIs only so the plugin works in every JetBrains IDE, a new reaction or skin must not require changes to existing ones, artwork bundled in the plugin, GPL-3.0-or-later with SPDX headers.
+- If the change affects custom characters (frame names or the list of frames, animation, frame size or format, the skin folder layout, scan rules), include a task that updates the AI prompt in `docs/custom-skins.md` (see `AGENTS.md` §0).
 - Use shell commands for read-only inspection and for OpenSpec planning commands (e.g. `openspec new change`) that create or update planning artifacts only inside this repository's `openspec/` directory. Follow the selected skill's planning boundary and initialization requirements. Do not run commands that modify application code, dependencies or CI configuration. Do not commit, push or merge.

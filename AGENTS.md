@@ -35,6 +35,12 @@ The same rules, skills and roles are available to every supported agent:
   - No internal or IDE-specific APIs. A feature that needs one goes behind an optional dependency and must not break the other IDEs.
 - **Reactions:** typing, a running process, a debug session, and a pause on a breakpoint. A new reaction is a new `BuddyMood` plus a listener; it must not require changes to existing reactions.
 - **Skins:** each skin is a folder of frames under `src/main/resources/buddy/`. Every skin ships every frame. A new skin must not require changes to existing skins.
+- **Custom characters AI prompt:** `docs/custom-skins.md` holds a ready-to-copy prompt that people give an AI to make a custom character (the file is added by the `load-custom-skins-from-folder` OpenSpec change). Any change that affects custom characters updates that prompt in the same branch, so it never asks for something the plugin no longer accepts. That includes:
+  - frame names or the list of frames, e.g. a new or renamed `BuddyMood` or tap frame,
+  - what a frame shows, or how frames animate (alternating, extra or timed frames),
+  - frame size, `viewBox` or file format,
+  - the skin folder layout,
+  - the scan rules (file size, allowed SVG content) and the custom skins setting.
 - **Self-contained:** artwork and any other assets are bundled in the plugin. Nothing is downloaded at runtime, and the plugin makes no network calls.
 - **Stays out of the way:** the character never blocks the editor, never steals focus, and can always be hidden. Swing components are touched only on the UI thread.
 
