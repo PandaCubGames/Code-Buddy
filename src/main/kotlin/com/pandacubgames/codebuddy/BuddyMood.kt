@@ -17,6 +17,7 @@ enum class BuddyMood(
     IDLE("idle", "idle"),
     RUNNING("running", "app running"),
     DEBUGGING("debugging", "debugging"),
+    REVIEWING("reviewing", "reviewing code"),
     PAUSED("paused", "paused on a breakpoint"),
 }
 
