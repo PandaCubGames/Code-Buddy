@@ -19,7 +19,7 @@
 
 ## 5. Drawing custom skins
 
-- [ ] 5.1 In `BuddyOverlay.loadIcon`, resolve the skin with `SkinChoices.resolve(options.skinId, service<CustomSkinService>().skins)` and load the frame from its `FrameSource` as in `design.md` Decision 6: `IconLoader.getIcon(path, BuddyOverlay::class.java)` for `Resource`, `IconLoader.findIcon(path.toUri().toURL(), false)` for `File`, then the default skin's frame, then `AllIcons.General.Information`, each inside `runCatching`. Make sure the scale step that reads `iconHeight` is inside the fallback so a broken SVG falls back instead of throwing. The per-frame fallback logic is already covered by `SkinChoiceTest` (task 2.2); check drawing in task 7.1. Commit: `feat(skins): draw frames from custom skins`.
+- [x] 5.1 In `BuddyOverlay.loadIcon`, resolve the skin with `SkinChoices.resolve(options.skinId, service<CustomSkinService>().skins)` and load the frame from its `FrameSource` as in `design.md` Decision 6: `IconLoader.getIcon(path, BuddyOverlay::class.java)` for `Resource`, `IconLoader.findIcon(path.toUri().toURL(), false)` for `File`, then the default skin's frame, then `AllIcons.General.Information`, each inside `runCatching`. Make sure the scale step that reads `iconHeight` is inside the fallback so a broken SVG falls back instead of throwing. The per-frame fallback logic is already covered by `SkinChoiceTest` (task 2.2); check drawing in task 7.1. Commit: `feat(skins): draw frames from custom skins`.
 
 ## 6. Settings page
 

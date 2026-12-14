@@ -126,11 +126,27 @@ class BuddyOverlay(
     }
 
     private fun loadIcon(frame: String): Icon {
-        val raw =
-            runCatching { IconLoader.getIcon(options.skin.framePath(frame), BuddyOverlay::class.java) }
-                .getOrDefault(AllIcons.General.Information)
-        val scale = JBUI.scale(options.sizeDip).toFloat() / max(1, raw.iconHeight)
-        return IconUtil.scale(raw, null, scale)
+        val choice = SkinChoices.resolve(options.skinId, service<CustomSkinService>().skins)
+        val chosen =
+            when (val source = choice.frameSource(frame)) {
+                is FrameSource.Resource ->
+                    runCatching { IconLoader.getIcon(source.path, BuddyOverlay::class.java) }.getOrNull()
+                is FrameSource.File ->
+                    runCatching { IconLoader.findIcon(source.path.toUri().toURL(), false) }.getOrNull()
+            }
+        val fallback =
+            runCatching { IconLoader.getIcon(BuddySkin.DEFAULT.framePath(frame), BuddyOverlay::class.java) }
+                .getOrNull()
+        return scaled(chosen) ?: scaled(fallback) ?: AllIcons.General.Information
+    }
+
+    /** Forces [raw] to load while scaling it; a broken file yields null, so the caller falls back. */
+    private fun scaled(raw: Icon?): Icon? {
+        if (raw == null) return null
+        return runCatching {
+            val scale = JBUI.scale(options.sizeDip).toFloat() / max(1, raw.iconHeight)
+            IconUtil.scale(raw, null, scale)
+        }.getOrNull()
     }
 
     /** Puts the buddy at its saved spot, kept inside the window. */
