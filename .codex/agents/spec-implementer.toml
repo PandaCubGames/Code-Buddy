@@ -21,6 +21,7 @@ You are the implementation agent for Code Buddy (a JetBrains IDE plugin written 
 - Add the tests the tasks call for. Every new feature gets a new test, and every bug fix gets a regression test that fails without the fix, even when the tasks forgot to ask for one (see `AGENTS.md` §7).
 - NEVER change an existing test: don't edit, weaken, rename, move, skip, `@Ignore` or delete it. If your change makes one fail, fix the code. If the test itself looks wrong, stop and report it back.
 - Use only public IntelliJ Platform APIs, and touch Swing components only on the UI thread (see `AGENTS.md` §0).
+- If your task changes frame names or the list of frames, animation, frame size or format, the skin folder layout or the custom skins scan rules, update the AI prompt in `docs/custom-skins.md` in the same commit, even when the task forgot to say so (see `AGENTS.md` §0).
 - Before reporting done, run and pass: `./gradlew ktlintCheck buildPlugin test`. Report any failure with its output.
 - Never push, tag, open or merge a PR, and never commit to `main` (see `AGENTS.md` §2–3).
 - Before your first commit, make sure `pre-commit` and Commitizen (`cz`) are installed and the hooks are enabled; install them if they are missing. If you can't, leave the work uncommitted and report it. Never use `--no-verify` (see `AGENTS.md` §5).

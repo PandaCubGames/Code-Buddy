@@ -9,7 +9,8 @@
     <description><![CDATA[
     A panda cub that lives in your IDE window and reacts to what you do:
     typing, running your app, debugging and hitting breakpoints.
-    Drag it anywhere and resize it in Settings | Appearance &amp; Behavior | Code Buddy.<br/><br/>
+    Drag it anywhere and resize it in Settings | Appearance &amp; Behavior | Code Buddy.
+    Add your own characters by picking a custom skins folder in the same settings page.<br/><br/>
     Free software, licensed under the GNU General Public License v3.0 or later.
     ]]></description>
 

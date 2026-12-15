@@ -14,6 +14,7 @@ import java.nio.file.Path
 class BuddyStartup : ProjectActivity {
     override suspend fun execute(project: Project) {
         val kind = ProjectKind.detect(project.basePath?.let(Path::of))
+        service<CustomSkinService>().ensureScanned()
         withContext(Dispatchers.EDT) {
             project.service<BuddyOverlay>().attach()
         }
