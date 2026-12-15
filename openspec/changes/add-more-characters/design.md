@@ -36,6 +36,6 @@ None. No setting changes shape. Stored ids `panda` and `pandracula` keep working
 
 ## Open Questions
 
-- Which other original characters does the owner want after Tabby Cat, and should any of them be his own drawings rather than agent-drawn SVG?
+- ~~Which other original characters does the owner want after Tabby Cat?~~ Settled on 2026-12-15: the owner needs no other characters for now, so Tabby Cat is the only new skin in this change.
 - Does the owner want to ask the Nyan Cat or Bongo Cat creators for written permission? It would only help if they agreed to GPL-3.0-compatible terms (for example CC BY-SA 4.0), which seems unlikely given their commercial licensing.
 - No existing test needs to change for this plan.

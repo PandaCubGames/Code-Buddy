@@ -19,7 +19,7 @@ So this change does not ship Bongo Cat or Nyan Cat. It ships original characters
 
 - Each skin declares the SPDX license of its artwork. Skins made for this project default to `GPL-3.0-or-later`, so the existing Panda Cub and Pandracula entries need no edit.
 - A test fails the build when a skin's license is not on the allowed list for bundled content (`GPL-3.0-or-later`, `CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`), or when a third-party skin has no row in `ATTRIBUTION.md`.
-- Adds a new original skin, **Tabby Cat**: a tabby cat drawn for this project, with the six frames (`idle`, `running`, `debugging`, `paused`, `tap1`, `tap2`) and the SPDX header in every SVG. More original characters can follow the same path once the owner picks them (see design.md, Open Questions).
+- Adds a new original skin, **Tabby Cat**: a tabby cat drawn for this project, with the six frames (`idle`, `running`, `debugging`, `paused`, `tap1`, `tap2`) and the SPDX header in every SVG. The owner decided on 2026-12-15 that no other characters are needed for now, so Tabby Cat is the only new skin in this change; more can follow the same path later.
 - README skin table, `CHANGELOG.md` and the "To add a skin" notes describe the license step.
 - Out of scope: Bongo Cat, Nyan Cat or any lookalike; user-supplied skins loaded from disk; downloading skins; animated (GIF) frames.
 
