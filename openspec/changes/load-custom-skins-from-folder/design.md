@@ -210,4 +210,4 @@ None. Existing settings files have no `customSkinsFolder`, which reads as empty,
 ## Open Questions
 
 - ~~Should custom skins also accept PNG frames, or stay SVG-only like the built-in skins?~~ Settled on 2026-12-15 by the owner: SVG only, no PNG or other raster frames. The scanner, the settings page, `docs/custom-skins.md` and the AI prompt (Decision 7) all ask for six `.svg` files.
-- Should `AGENTS.md` §0 ("Skins") mention user-provided skins? This plan only updates `README.md` and `CHANGELOG.md`, since the project rules are the owner's to change.
+- ~~Should `AGENTS.md` §0 ("Skins") mention user-provided skins?~~ Settled on 2026-12-14 by the owner: `AGENTS.md` §0 now has the "Custom characters AI prompt" rule, so any change to frame names, animation, size or format, folder layout or scan rules updates `docs/custom-skins.md` and Decision 7 in the same branch.
