@@ -59,7 +59,7 @@ Each skin gets `commitfail1.svg` and `commitfail2.svg`, drawn for this project f
 ## Risks / Trade-offs
 
 - [A future platform version stops calling `checkinFailed` on cancel, or sends an error on cancel] → the pure `commitOutcome` rule keeps the behavior defined either way; `./gradlew verifyPlugin` runs against IntelliJ IDEA and Rider 2024.3.
-- [Users expect a reaction when a code-analysis check stops the commit] → stated as out of scope in the proposal and listed as an open question.
+- [Users expect a reaction when a code-analysis check stops the commit] → out of scope in the proposal; the owner accepted this (see Decisions by the owner).
 - [`checkinFailed` is not guaranteed to run on the UI thread] → it goes through #3's `project.react`, which uses `invokeLater`.
 - [#3's design changes before it merges] → this branch is rebased on the updated `feat/3`; the only touch points are `BuddyReaction`, `CommitReactionHandler` and `CommitReactionFactory`.
 
@@ -67,9 +67,13 @@ Each skin gets `commitfail1.svg` and `commitfail2.svg`, drawn for this project f
 
 None. No settings, no existing behavior change. Rolling back means removing the new enum value, the `onFailure` wiring and the two frames.
 
+## Decisions by the owner
+
+- Settled (2026-12-15): a commit stopped by the IDE's own before-commit checks (code analysis, tests) does not play Commit failed and stays out of scope. The owner is fine with that, since the platform has no public API for it.
+- Settled (2026-12-15): a commit stopped by a failing Git `pre-commit` hook counts as a normal failed commit and plays Commit failed, as planned. No further confirmation needed.
+
 ## Open Questions
 
-- Should a commit stopped by the IDE's own before-commit checks (code analysis, tests) also play Commit failed? The platform has no public API for this today, so the plan leaves it out. If the owner wants it, it needs a separate look at what is possible.
 - Should a cancelled commit play anything? The plan plays nothing.
 - Look and length of the failure animation: two frames for the same play time as the other reactions is assumed.
 - No existing test needs to change for this plan, including the tests #3 adds.

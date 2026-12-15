@@ -11,7 +11,7 @@ With issue #3, the buddy celebrates a commit made from the IDE. When a commit fa
 - Every skin ships the new frames `commitfail1` and `commitfail2`, drawn for this project.
 - Out of scope:
   - commits made from a terminal or another Git client, as in #3;
-  - the IDE's own before-commit checks (code analysis, tests, TODO check and similar) stopping a commit. The platform tells plugins nothing public when those checks fail, because the commit never starts. See the design for the check and the open question;
+  - the IDE's own before-commit checks (code analysis, tests, TODO check and similar) stopping a commit. The platform tells plugins nothing public when those checks fail, because the commit never starts. The owner accepted leaving this out (see the design);
   - failed pushes.
 
 ## Capabilities
