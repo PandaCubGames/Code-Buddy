@@ -18,7 +18,7 @@ Issue #2 asks for a folder picked in the settings whose subfolders, each with th
 
 **Non-Goals:**
 
-- PNG or other raster frames (SVG only, like the built-in skins). See Open Questions.
+- PNG or other raster frames. Custom skins are SVG only, like the built-in skins. The owner settled this on 2026-12-15.
 - Per-skin metadata files (display name, author, license). The folder name is the display name.
 - Watching the folder for changes while the IDE runs. A rescan happens on settings Apply.
 - Downloading or sharing skins. Nothing goes over the network.
@@ -209,5 +209,5 @@ None. Existing settings files have no `customSkinsFolder`, which reads as empty,
 
 ## Open Questions
 
-- Should custom skins also accept PNG frames, or stay SVG-only like the built-in skins? This plan is SVG-only, matching the issue's "six frame files".
+- ~~Should custom skins also accept PNG frames, or stay SVG-only like the built-in skins?~~ Settled on 2026-12-15 by the owner: SVG only, no PNG or other raster frames. The scanner, the settings page, `docs/custom-skins.md` and the AI prompt (Decision 7) all ask for six `.svg` files.
 - Should `AGENTS.md` §0 ("Skins") mention user-provided skins? This plan only updates `README.md` and `CHANGELOG.md`, since the project rules are the owner's to change.
