@@ -52,3 +52,17 @@ class ReactionPlayer(
         playing = null
     }
 }
+
+/**
+ * Starts [reaction] on [player] only when the buddy is attached; a hidden buddy drops
+ * it, so nothing plays when the buddy is shown again. Returns whether it started.
+ */
+internal fun startIfAttached(
+    attached: Boolean,
+    player: ReactionPlayer,
+    reaction: BuddyReaction,
+): Boolean {
+    if (!attached) return false
+    player.start(reaction)
+    return true
+}
