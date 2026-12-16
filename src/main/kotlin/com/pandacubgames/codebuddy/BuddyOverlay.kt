@@ -29,6 +29,24 @@ import kotlin.math.max
 private const val TAP_HOLD_MS = 1500
 
 /**
+ * The frame to draw: the mood frame when not typing; while typing, the reached speed
+ * step's frames alternating with [tapToggle] (a one-frame step shows that frame on
+ * every beat), or `tap1`/`tap2` when the skin has no step for this speed.
+ */
+fun chooseFrame(
+    tapping: Boolean,
+    tapToggle: Boolean,
+    mood: BuddyMood,
+    step: SpeedStep?,
+): String =
+    when {
+        !tapping -> mood.frame
+        step != null -> if (tapToggle) step.frames[0] else step.frames.getOrElse(1) { step.frames[0] }
+        tapToggle -> TAP_FRAME_1
+        else -> TAP_FRAME_2
+    }
+
+/**
  * Draws the buddy on top of one project's IDE window and lets the user drag it around.
  * Every method must be called on the UI thread.
  */
@@ -41,6 +59,8 @@ class BuddyOverlay(
     private var layeredPane: JLayeredPane? = null
     private var label: JLabel? = null
     private val icons = HashMap<String, Icon>()
+
+    private val meter = TypingSpeedMeter()
 
     private var tapping = false
     private var tapToggle = false
@@ -82,8 +102,9 @@ class BuddyOverlay(
         updateIcon()
     }
 
-    fun tap() {
+    fun tap(countsForSpeed: Boolean = true) {
         if (label == null) return
+        if (countsForSpeed) meter.record()
         tapping = true
         tapToggle = !tapToggle
         tapTimer.restart()
@@ -97,6 +118,7 @@ class BuddyOverlay(
     private fun detach() {
         tapTimer.stop()
         tapping = false
+        meter.reset()
         icons.clear()
         val pane = layeredPane
         val buddy = label
@@ -113,12 +135,8 @@ class BuddyOverlay(
         val buddy = label ?: return
         val moods = project.service<BuddyMoodService>()
         val mood = moods.mood
-        val frame =
-            when {
-                !tapping -> mood.frame
-                tapToggle -> TAP_FRAME_1
-                else -> TAP_FRAME_2
-            }
+        val step = pickSpeedStep(meter.wordsPerMinute(), options.skin.speedSteps)
+        val frame = chooseFrame(tapping, tapToggle, mood, step)
         buddy.icon = icons.getOrPut(frame) { loadIcon(frame) }
         buddy.toolTipText =
             listOfNotNull("Code Buddy", moods.projectKind.label?.let { "$it project" }, mood.label)
