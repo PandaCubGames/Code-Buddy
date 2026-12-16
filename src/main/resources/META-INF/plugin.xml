@@ -15,6 +15,7 @@
 
     <depends>com.intellij.modules.platform</depends>
     <depends optional="true" config-file="codebuddy-vcs.xml">com.intellij.modules.vcs</depends>
+    <depends optional="true" config-file="codebuddy-git.xml">Git4Idea</depends>
 
     <extensions defaultExtensionNs="com.intellij">
         <postStartupActivity implementation="com.pandacubgames.codebuddy.BuddyStartup"/>

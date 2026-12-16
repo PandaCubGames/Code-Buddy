@@ -1,0 +1,8 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 PandaCubGames -->
+<idea-plugin>
+    <applicationListeners>
+        <listener class="com.pandacubgames.codebuddy.git.PushReactionListener"
+                  topic="git4idea.push.GitPushListener"/>
+    </applicationListeners>
+</idea-plugin>
