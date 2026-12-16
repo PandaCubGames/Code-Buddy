@@ -143,7 +143,7 @@ Agents may create an annotated, signed release tag only after the owner explicit
 - **Every JetBrains IDE:** use only public IntelliJ Platform APIs, so the plugin works in Rider, IntelliJ IDEA and the others. A feature that needs an IDE-specific API goes behind an optional dependency.
 - **Stay out of the way:** the character never blocks the editor or steals focus, and can always be hidden. Touch Swing components only on the UI thread.
 - **Self-contained:** artwork and other assets are bundled in the plugin. Don't download anything at runtime or make network calls.
-- **Reactions and skins:** a new reaction or skin must not require changes to existing ones. Every skin ships every frame.
+- **Reactions and skins:** a new reaction or skin must not require changes to existing ones. Every skin ships every required frame; speed frames (`<N>_wpm_1.svg` / `<N>_wpm_2.svg`) are optional.
 
 ## Licensing
 

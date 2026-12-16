@@ -7,6 +7,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Typing speed frames: a skin can ship optional `<N>_wpm_1.svg`/`<N>_wpm_2.svg` pairs that alternate instead of `tap1`/`tap2` while you type at `N` words per minute or more, measured over the last 10 seconds (paste doesn't count).
 - Plugin base: a character drawn on top of the IDE window that reacts to typing, running processes, debug sessions and breakpoint pauses, and detects Unity and Godot projects.
 - Skins: Panda Cub and Pandracula, selectable in the settings.
 - License: GPL-3.0-or-later (`LICENSE`, SPDX headers), license rules for dependencies and bundled content, and `ATTRIBUTION.md`.
