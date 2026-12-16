@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
-### Requirement: Reaction to a failed IDE commit
-The buddy SHALL play the Commit failed reaction in a project when a commit started from that project's IDE commit flow (commit tool window or commit dialog) ends with at least one error, for example when a Git hook or Git itself rejects it. A commit that ends with no error reported (a cancellation) SHALL NOT trigger it. A successful commit SHALL NOT trigger it and SHALL keep playing the Committed reaction. Commits made outside the IDE, such as from a terminal, SHALL NOT trigger it.
+### Requirement: Reaction to a failed or cancelled IDE commit
+The buddy SHALL play the Commit failed reaction in a project when a commit started from that project's IDE commit flow (commit tool window or commit dialog) does not complete: it ends with at least one error, for example when a Git hook or Git itself rejects it, or it is cancelled. A successful commit SHALL NOT trigger it and SHALL keep playing the Committed reaction. Commits made outside the IDE, such as from a terminal, SHALL NOT trigger it.
 
 #### Scenario: Commit from the IDE fails
 - **WHEN** the commit handler created for a project reports a failed check-in with one or more errors
@@ -9,7 +9,7 @@ The buddy SHALL play the Commit failed reaction in a project when a commit start
 
 #### Scenario: Commit is cancelled
 - **WHEN** the commit handler reports a failed check-in with an empty error list
-- **THEN** neither the Commit failed reaction nor the Committed reaction starts
+- **THEN** that project's buddy starts the same Commit failed reaction and does not start the Committed reaction
 
 #### Scenario: Commit from the IDE succeeds
 - **WHEN** the commit handler reports a successful check-in

@@ -41,10 +41,10 @@ The check passes: the failure case the issue names (a hook stops the commit) is 
 Add `COMMIT_FAILED(listOf("commitfail1", "commitfail2"), "commit failed")` to `BuddyReaction`. `ALL_FRAMES` already includes every reaction frame (#3), so `every skin ships every frame` covers the new frames without being edited.
 - *Alternative:* reuse the Committed frames with a tint. Rejected: skins are plain SVG frames, and a separate pose reads better at the buddy's small size.
 
-### 2. Failure versus cancellation is a pure function
-Add `fun commitOutcome(errors: List<VcsException>): CommitOutcome` returning `FAILED` when the list has at least one error and `CANCELLED` when it is empty. `checkinFailed` uses it and calls `onFailure` only for `FAILED`. Keeping it pure makes the rule testable without an IDE.
-- Why: the platform calls `checkinFailed` for cancellations too, and a cancel is the user's choice, not a failure worth animating.
-- *Assumption, recorded here:* a failed commit always reports at least one error. A multi-repository commit where one repository fails is reported as a failure as a whole, so it plays Commit failed.
+### 2. A cancelled commit counts as a failed one
+The platform reports both outcomes through `checkinFailed`: a failure with the committer's errors, a cancel with an empty list (`onCancel()` forwards to `onFailure()`, see the Context). The owner decided (PR #12, 2026-12-16) that a cancelled commit plays the same Commit failed animation as a failed one: either way the commit the user set out to make did not happen. So `checkinFailed` always calls `onFailure`, whatever the error list holds, and no function to tell the outcomes apart is needed.
+- *Alternative (the earlier plan):* a pure `commitOutcome(errors)` splitting `FAILED` from `CANCELLED`, playing nothing on a cancel. Dropped by the owner's decision; it also leaned on the undocumented detail that a cancel reports an empty error list.
+- A multi-repository commit where one repository fails is reported as a failure as a whole, so it plays Commit failed.
 
 ### 3. Extend the handler without breaking #3
 Change `CommitReactionHandler(onSuccess: () -> Unit)` to `CommitReactionHandler(onSuccess: () -> Unit, onFailure: () -> Unit = {})` and override `checkinFailed(exception)`. #3's tests call the one-argument constructor and assert that a failed check-in does not trigger the Committed reaction; both still hold. `CommitReactionFactory` passes `onFailure = { panel.project.react(BuddyReaction.COMMIT_FAILED) }`.
@@ -58,7 +58,7 @@ Each skin gets `commitfail1.svg` and `commitfail2.svg`, drawn for this project f
 
 ## Risks / Trade-offs
 
-- [A future platform version stops calling `checkinFailed` on cancel, or sends an error on cancel] → the pure `commitOutcome` rule keeps the behavior defined either way; `./gradlew verifyPlugin` runs against IntelliJ IDEA and Rider 2024.3.
+- [A future platform version stops calling `checkinFailed` on cancel] → a cancelled commit then plays nothing, while failures keep working; acceptable. `./gradlew verifyPlugin` runs against IntelliJ IDEA and Rider 2024.3.
 - [Users expect a reaction when a code-analysis check stops the commit] → out of scope in the proposal; the owner accepted this (see Decisions by the owner).
 - [`checkinFailed` is not guaranteed to run on the UI thread] → it goes through #3's `project.react`, which uses `invokeLater`.
 - [#3's design changes before it merges] → this branch is rebased on the updated `feat/3`; the only touch points are `BuddyReaction`, `CommitReactionHandler` and `CommitReactionFactory`.
@@ -71,9 +71,9 @@ None. No settings, no existing behavior change. Rolling back means removing the 
 
 - Settled (2026-12-15): a commit stopped by the IDE's own before-commit checks (code analysis, tests) does not play Commit failed and stays out of scope. The owner is fine with that, since the platform has no public API for it.
 - Settled (2026-12-15): a commit stopped by a failing Git `pre-commit` hook counts as a normal failed commit and plays Commit failed, as planned. No further confirmation needed.
+- Settled (2026-12-16, review of PR #12): a cancelled commit plays the same Commit failed animation as a failed commit, instead of nothing (Decision 2).
 
 ## Open Questions
 
-- Should a cancelled commit play anything? The plan plays nothing.
 - Look and length of the failure animation: two frames for the same play time as the other reactions is assumed.
 - No existing test needs to change for this plan, including the tests #3 adds.
