@@ -15,7 +15,7 @@
 
 ## 4. Push detection (optional Git dependency)
 
-- [ ] 4.1 Add `bundledPlugin("Git4Idea")` to the `intellijPlatform` dependencies in `build.gradle.kts`.
+- [x] 4.1 Add `bundledPlugin("Git4Idea")` to the `intellijPlatform` dependencies in `build.gradle.kts`.
 - [ ] 4.2 Add `pushSent(type)` and `PushReactionListener : GitPushListener` in package `com.pandacubgames.codebuddy.git`, register the listener under `<applicationListeners>` in `META-INF/codebuddy-git.xml`, and add `<depends optional="true" config-file="codebuddy-git.xml">Git4Idea</depends>` to `plugin.xml`. New tests in `PushReactionTest`: `sent result types trigger the pushed reaction` (`SUCCESS`, `NEW_BRANCH`, `FORCED`), `every other result type does not` (loop over all remaining `GitPushRepoResult.Type` values).
 
 ## 5. Descriptor checks
