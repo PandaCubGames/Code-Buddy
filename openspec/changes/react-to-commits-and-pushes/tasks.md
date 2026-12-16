@@ -5,7 +5,7 @@
 
 ## 2. Frame choice and timing
 
-- [ ] 2.1 Add the pure `chooseFrame(mood, tapping, tapToggle, reaction, reactionFrameIndex)` function (reaction > tap > mood). New tests in `FrameChoiceTest`: `reaction overrides mood and typing`, `tap frames show when no reaction plays`, `mood frame shows when neither plays`.
+- [x] 2.1 Add the pure `chooseFrame(mood, tapping, tapToggle, reaction, reactionFrameIndex)` function (reaction > tap > mood). New tests in `FrameChoiceTest`: `reaction overrides mood and typing`, `tap frames show when no reaction plays`, `mood frame shows when neither plays`.
 - [ ] 2.2 Add `ReactionPlayer` with an injected clock: `start`, `current`, `frameIndex`. New tests in `ReactionPlayerTest` with a fake clock: `reaction ends after its play time`, `frames advance over time`, `new reaction replaces a playing one and the old one does not resume`, `starting the same reaction while it plays does not restart it`.
 - [ ] 2.3 Use `chooseFrame` and `ReactionPlayer` in `BuddyOverlay`, add `react(reaction)` and a Swing `Timer` that ticks only while a reaction plays, drop reactions while the buddy is hidden, and include the reaction in the tooltip. New test in `ReactionPlayerTest` or a new `OverlayReactionTest` that does not need a window: `reaction requested while hidden is dropped and does not play when shown`. Check that existing tap and mood behavior is unchanged by running the existing tests.
 
