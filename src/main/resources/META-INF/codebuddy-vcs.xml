@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 PandaCubGames -->
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <checkinHandlerFactory implementation="com.pandacubgames.codebuddy.vcs.CommitReactionFactory"/>
+    </extensions>
+</idea-plugin>

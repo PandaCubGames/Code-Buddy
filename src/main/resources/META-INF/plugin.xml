@@ -8,12 +8,14 @@
 
     <description><![CDATA[
     A panda cub that lives in your IDE window and reacts to what you do:
-    typing, running your app, debugging and hitting breakpoints.
+    typing, running your app, debugging, hitting breakpoints, committing and pushing.
     Drag it anywhere and resize it in Settings | Appearance &amp; Behavior | Code Buddy.<br/><br/>
     Free software, licensed under the GNU General Public License v3.0 or later.
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
+    <depends optional="true" config-file="codebuddy-vcs.xml">com.intellij.modules.vcs</depends>
+    <depends optional="true" config-file="codebuddy-git.xml">Git4Idea</depends>
 
     <extensions defaultExtensionNs="com.intellij">
         <postStartupActivity implementation="com.pandacubgames.codebuddy.BuddyStartup"/>

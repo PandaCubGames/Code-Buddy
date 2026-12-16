@@ -27,4 +27,7 @@ enum class BuddySkin(
 }
 
 /** Every frame name a skin has to ship. */
-val ALL_FRAMES: List<String> = BuddyMood.entries.map { it.frame } + listOf(TAP_FRAME_1, TAP_FRAME_2)
+val ALL_FRAMES: List<String> =
+    BuddyMood.entries.map { it.frame } +
+        listOf(TAP_FRAME_1, TAP_FRAME_2) +
+        BuddyReaction.entries.flatMap { it.frames }

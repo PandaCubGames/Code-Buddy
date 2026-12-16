@@ -26,6 +26,8 @@ dependencies {
         // Only platform APIs are used, so compiling against IDEA Community keeps the
         // plugin compatible with every JetBrains IDE, Rider included.
         create("IC", "2024.3")
+        // Compile and test against the bundled Git plugin; at runtime it stays optional.
+        bundledPlugin("Git4Idea")
         testFramework(TestFrameworkType.Platform)
     }
     testImplementation("junit:junit:4.13.2")

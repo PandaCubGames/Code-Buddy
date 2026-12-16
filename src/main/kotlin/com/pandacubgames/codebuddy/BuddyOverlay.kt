@@ -5,6 +5,7 @@ package com.pandacubgames.codebuddy
 
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.Disposable
+import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.components.service
 import com.intellij.openapi.project.Project
@@ -50,6 +51,14 @@ class BuddyOverlay(
             updateIcon()
         }.apply { isRepeats = false }
 
+    private val reactions = ReactionPlayer(clock = System::currentTimeMillis)
+    private val reactionTimer: Timer = Timer(REACTION_FRAME_STEP_MS.toInt()) { onReactionTick() }
+
+    private fun onReactionTick() {
+        if (reactions.current() == null) reactionTimer.stop()
+        updateIcon()
+    }
+
     private val resizeListener =
         object : ComponentAdapter() {
             override fun componentResized(e: ComponentEvent) = place()
@@ -92,11 +101,20 @@ class BuddyOverlay(
 
     fun moodChanged() = updateIcon()
 
+    /** Plays [reaction] over whatever shows now; dropped while the buddy is hidden. */
+    fun react(reaction: BuddyReaction) {
+        if (!startIfAttached(label != null, reactions, reaction)) return
+        if (!reactionTimer.isRunning) reactionTimer.start()
+        updateIcon()
+    }
+
     override fun dispose() = detach()
 
     private fun detach() {
         tapTimer.stop()
         tapping = false
+        reactionTimer.stop()
+        reactions.stop()
         icons.clear()
         val pane = layeredPane
         val buddy = label
@@ -113,16 +131,15 @@ class BuddyOverlay(
         val buddy = label ?: return
         val moods = project.service<BuddyMoodService>()
         val mood = moods.mood
-        val frame =
-            when {
-                !tapping -> mood.frame
-                tapToggle -> TAP_FRAME_1
-                else -> TAP_FRAME_2
-            }
+        val reaction = reactions.current()
+        val frame = chooseFrame(mood, tapping, tapToggle, reaction, reactions.frameIndex())
         buddy.icon = icons.getOrPut(frame) { loadIcon(frame) }
         buddy.toolTipText =
-            listOfNotNull("Code Buddy", moods.projectKind.label?.let { "$it project" }, mood.label)
-                .joinToString(" · ")
+            listOfNotNull(
+                "Code Buddy",
+                moods.projectKind.label?.let { "$it project" },
+                reaction?.label ?: mood.label,
+            ).joinToString(" · ")
     }
 
     private fun loadIcon(frame: String): Icon {
@@ -178,5 +195,12 @@ class BuddyOverlay(
                 if (!project.isDisposed) project.service<BuddyOverlay>().refresh()
             }
         }
+    }
+}
+
+/** Hands [reaction] to this project's buddy on the UI thread; a disposed project drops it. */
+fun Project.react(reaction: BuddyReaction) {
+    ApplicationManager.getApplication().invokeLater {
+        if (!isDisposed) service<BuddyOverlay>().react(reaction)
     }
 }
