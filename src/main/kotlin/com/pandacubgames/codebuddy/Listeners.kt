@@ -37,7 +37,7 @@ class TypingListener : AnActionListener {
         c: Char,
         dataContext: DataContext,
     ) {
-        tap(CommonDataKeys.PROJECT.getData(dataContext))
+        tap(CommonDataKeys.PROJECT.getData(dataContext), countsForSpeed = true)
     }
 
     override fun afterActionPerformed(
@@ -45,12 +45,19 @@ class TypingListener : AnActionListener {
         event: AnActionEvent,
         result: AnActionResult,
     ) {
-        if (ActionManager.getInstance().getId(action) in TAP_ACTIONS) tap(event.project)
+        val id = ActionManager.getInstance().getId(action)
+        if (id in TAP_ACTIONS) {
+            // One paste can insert hundreds of characters with one key press.
+            tap(event.project, countsForSpeed = id != IdeActions.ACTION_EDITOR_PASTE)
+        }
     }
 
-    private fun tap(project: Project?) {
+    private fun tap(
+        project: Project?,
+        countsForSpeed: Boolean,
+    ) {
         if (project == null || project.isDisposed) return
-        project.service<BuddyOverlay>().tap()
+        project.service<BuddyOverlay>().tap(countsForSpeed)
     }
 }
 
