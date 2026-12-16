@@ -1,6 +1,6 @@
 ## 1. Typing speed meter
 
-- [ ] 1.1 Add `src/main/kotlin/com/pandacubgames/codebuddy/TypingSpeed.kt` (SPDX header) with `const val SPEED_WINDOW_MS = 10_000L` and `class TypingSpeedMeter(private val clock: () -> Long = System::currentTimeMillis)` exposing `fun record()`, `fun wordsPerMinute(): Int` (keystrokes in the last `SPEED_WINDOW_MS` / 5 × 60 000 / `SPEED_WINDOW_MS`, rounded down) and `fun reset()`. Keep timestamps in an `ArrayDeque<Long>` and drop entries older than the window on every call. Add `src/test/kotlin/com/pandacubgames/codebuddy/TypingSpeedMeterTest.kt` with a fake clock: 50 keystrokes inside 10 s gives 60; no keystrokes gives 0; keystrokes older than 10 s give 0; `reset()` gives 0.
+- [x] 1.1 Add `src/main/kotlin/com/pandacubgames/codebuddy/TypingSpeed.kt` (SPDX header) with `const val SPEED_WINDOW_MS = 10_000L` and `class TypingSpeedMeter(private val clock: () -> Long = System::currentTimeMillis)` exposing `fun record()`, `fun wordsPerMinute(): Int` (keystrokes in the last `SPEED_WINDOW_MS` / 5 × 60 000 / `SPEED_WINDOW_MS`, rounded down) and `fun reset()`. Keep timestamps in an `ArrayDeque<Long>` and drop entries older than the window on every call. Add `src/test/kotlin/com/pandacubgames/codebuddy/TypingSpeedMeterTest.kt` with a fake clock: 50 keystrokes inside 10 s gives 60; no keystrokes gives 0; keystrokes older than 10 s give 0; `reset()` gives 0.
 
 ## 2. Speed steps in skins
 
