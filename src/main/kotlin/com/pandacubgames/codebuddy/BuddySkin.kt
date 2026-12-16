@@ -19,6 +19,20 @@ enum class BuddySkin(
 
     fun framePath(frame: String): String = "/buddy/$id/$frame.svg"
 
+    /** The optional speed steps this skin ships, found by probing [exists], ascending. */
+    fun speedSteps(exists: (String) -> Boolean): List<SpeedStep> =
+        (1..MAX_SPEED_WPM).mapNotNull { wpm ->
+            val frames =
+                listOf(speedFrameName(wpm, 1), speedFrameName(wpm, 2))
+                    .filter { exists(framePath(it)) }
+            if (frames.isEmpty()) null else SpeedStep(wpm, frames)
+        }
+
+    /** [speedSteps] probed against the bundled resources, once per skin. */
+    val speedSteps: List<SpeedStep> by lazy {
+        speedSteps { BuddySkin::class.java.getResource(it) != null }
+    }
+
     companion object {
         val DEFAULT = PANDA
 

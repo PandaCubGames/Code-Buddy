@@ -34,7 +34,7 @@ The same rules, skills and roles are available to every supported agent:
 - **Works in every JetBrains IDE:** the plugin uses only public IntelliJ Platform APIs and depends only on `com.intellij.modules.platform`, so it runs in Rider, IntelliJ IDEA and the others from 2024.3 on.
   - No internal or IDE-specific APIs. A feature that needs one goes behind an optional dependency and must not break the other IDEs.
 - **Reactions:** typing, a running process, a debug session, and a pause on a breakpoint. A new reaction is a new `BuddyMood` plus a listener; it must not require changes to existing reactions.
-- **Skins:** each skin is a folder of frames under `src/main/resources/buddy/`. Every skin ships every frame. A new skin must not require changes to existing skins.
+- **Skins:** each skin is a folder of frames under `src/main/resources/buddy/`. Every skin ships every required frame; speed frames (`<N>_wpm_1.svg` / `<N>_wpm_2.svg`) are optional. A new skin must not require changes to existing skins.
 - **Self-contained:** artwork and any other assets are bundled in the plugin. Nothing is downloaded at runtime, and the plugin makes no network calls.
 - **Stays out of the way:** the character never blocks the editor, never steals focus, and can always be hidden. Swing components are touched only on the UI thread.
 

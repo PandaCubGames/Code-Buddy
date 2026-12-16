@@ -13,6 +13,7 @@ IDEs from 2024.3 on.
 |---|---|
 | Nothing | `idle.svg` |
 | Typing, backspace, delete, enter, tab, paste | `tap1.svg` / `tap2.svg`, alternating |
+| Typing fast (optional, per skin) | `<N>_wpm_1.svg` / `<N>_wpm_2.svg`, alternating |
 | A process started from the IDE is running | `running.svg` |
 | A debug session is active | `debugging.svg` |
 | The debugger is paused on a breakpoint | `paused.svg` |
@@ -27,7 +28,13 @@ The tooltip also says whether the project is a Unity or Godot project.
 | Pandracula, the vampire panda of the [pandracula theme](https://github.com/PandaCubGames/jetbrains) | `src/main/resources/buddy/pandracula/` |
 
 Pick one under **Settings | Appearance & Behavior | Code Buddy**. To add a skin, add a value to
-`BuddySkin` and a folder with the same six frame names.
+`BuddySkin` and a folder with the six required frame names, plus optional speed steps.
+
+A skin may also ship speed steps: a pair `<N>_wpm_1.svg` / `<N>_wpm_2.svg` shows while you type
+at `N` words per minute or more (gross WPM over the last 10 seconds). The step with the highest
+`N` at or below your speed wins; with only one of the two files, that frame shows on every
+keystroke instead of alternating; without any step, `tap1`/`tap2` alternate as usual. The
+built-in skins ship no speed steps yet.
 
 Drag the cub to move it, toggle it with **View | Show Code Buddy**, and resize it under
 **Settings | Appearance & Behavior | Code Buddy**.
