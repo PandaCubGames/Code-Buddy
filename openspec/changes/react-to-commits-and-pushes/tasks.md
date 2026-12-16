@@ -20,7 +20,7 @@
 
 ## 5. Descriptor checks
 
-- [ ] 5.1 New tests in `PluginDescriptorTest` that read `META-INF/plugin.xml`, `codebuddy-vcs.xml` and `codebuddy-git.xml` from the classpath: `only the platform module is a required dependency`, `vcs and git are optional with their own config files`, `commit handler is registered only in the vcs config file`, `push listener is registered only in the git config file`.
+- [x] 5.1 New tests in `PluginDescriptorTest` that read `META-INF/plugin.xml`, `codebuddy-vcs.xml` and `codebuddy-git.xml` from the classpath: `only the platform module is a required dependency`, `vcs and git are optional with their own config files`, `commit handler is registered only in the vcs config file`, `push listener is registered only in the git config file`.
 
 ## 6. Docs and checks
 
