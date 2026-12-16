@@ -1,6 +1,6 @@
 ## 1. Reaction model
 
-- [ ] 1.1 Add `BuddyReaction` (`COMMITTED` with frames `commit1`, `commit2`; `PUSHED` with frames `push1`, `push2`) and include every reaction frame in `ALL_FRAMES`. New tests in `BuddyReactionTest`: `each reaction has at least two frames`, `reaction frames are distinct from each other, from mood frames and from tap frames`.
+- [x] 1.1 Add `BuddyReaction` (`COMMITTED` with frames `commit1`, `commit2`; `PUSHED` with frames `push1`, `push2`) and include every reaction frame in `ALL_FRAMES`. New tests in `BuddyReactionTest`: `each reaction has at least two frames`, `reaction frames are distinct from each other, from mood frames and from tap frames`.
 - [x] 1.2 Add `commit1.svg`, `commit2.svg`, `push1.svg`, `push2.svg` to every skin folder (`panda`, `pandracula`), drawn for this project with the SPDX header comment. The existing `every skin ships every frame` test now covers them and must pass unchanged.
 
 ## 2. Frame choice and timing
