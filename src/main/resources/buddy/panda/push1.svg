@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 PandaCubGames -->
+  <circle cx="30" cy="30" r="15" fill="#262626"/>
+  <circle cx="98" cy="30" r="15" fill="#262626"/>
+  <ellipse cx="64" cy="60" rx="46" ry="40" fill="#fff" stroke="#262626" stroke-width="4"/>
+  <ellipse cx="44" cy="58" rx="11" ry="14" transform="rotate(20 44 58)" fill="#262626"/>
+  <ellipse cx="84" cy="58" rx="11" ry="14" transform="rotate(-20 84 58)" fill="#262626"/>
+  <ellipse cx="29" cy="75" rx="7" ry="4" fill="#ffb3c1"/>
+  <ellipse cx="99" cy="75" rx="7" ry="4" fill="#ffb3c1"/>
+  <path d="M38 58q6 5 12 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M78 58q6 5 12 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="64" cy="71" rx="6" ry="4" fill="#262626"/>
+  <path d="M56 79h16" stroke="#262626" stroke-width="3" stroke-linecap="round"/>
+  <rect x="4" y="106" width="120" height="18" rx="6" fill="#a1887f" stroke="#262626" stroke-width="4"/>
+  <ellipse cx="24" cy="103" rx="13" ry="10" fill="#262626" stroke="#fff" stroke-width="2"/>
+  <ellipse cx="104" cy="103" rx="13" ry="10" fill="#262626" stroke="#fff" stroke-width="2"/>
+  <path d="M64 28V14" stroke="#7aa7d9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M56 21l8-9 8 9" fill="none" stroke="#7aa7d9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
