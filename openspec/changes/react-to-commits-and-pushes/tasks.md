@@ -24,5 +24,5 @@
 
 ## 6. Docs and checks
 
-- [ ] 6.1 Update the plugin description in `plugin.xml` to mention commits and pushes, and add an entry under `[Unreleased]` → `Added` in `CHANGELOG.md`. Do not change the project version.
+- [x] 6.1 Update the plugin description in `plugin.xml` to mention commits and pushes, and add an entry under `[Unreleased]` → `Added` in `CHANGELOG.md`. Do not change the project version.
 - [ ] 6.2 Run `./gradlew ktlintCheck`, `./gradlew buildPlugin`, `./gradlew test` and `./gradlew verifyPlugin`, then record a manual check in a sandbox IDE (`./gradlew runIde`): commit from the commit tool window plays Committed, Commit and Push plays Committed then Pushed, a push with nothing to send plays nothing, and a terminal commit plays nothing.

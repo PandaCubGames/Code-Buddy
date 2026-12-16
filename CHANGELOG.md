@@ -7,6 +7,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Commit and push reactions: the buddy celebrates a successful commit from the IDE commit flow and an IDE Git push that sends something, with new `commit1`/`commit2` and `push1`/`push2` frames in every skin. VCS and Git support stay optional dependencies.
 - Plugin base: a character drawn on top of the IDE window that reacts to typing, running processes, debug sessions and breakpoint pauses, and detects Unity and Godot projects.
 - Skins: Panda Cub and Pandracula, selectable in the settings.
 - License: GPL-3.0-or-later (`LICENSE`, SPDX headers), license rules for dependencies and bundled content, and `ATTRIBUTION.md`.
