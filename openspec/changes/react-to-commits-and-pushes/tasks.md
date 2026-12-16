@@ -11,7 +11,7 @@
 
 ## 3. Commit detection (optional VCS dependency)
 
-- [ ] 3.1 Add `CommitReactionHandler(onSuccess)` and `CommitReactionFactory` in package `com.pandacubgames.codebuddy.vcs`, register the factory in `META-INF/codebuddy-vcs.xml`, and add `<depends optional="true" config-file="codebuddy-vcs.xml">com.intellij.modules.vcs</depends>` to `plugin.xml`. New tests in `CommitReactionHandlerTest`: `successful check-in triggers the committed reaction`, `failed check-in does not trigger it`, `a handler that never checks in does not trigger it`.
+- [x] 3.1 Add `CommitReactionHandler(onSuccess)` and `CommitReactionFactory` in package `com.pandacubgames.codebuddy.vcs`, register the factory in `META-INF/codebuddy-vcs.xml`, and add `<depends optional="true" config-file="codebuddy-vcs.xml">com.intellij.modules.vcs</depends>` to `plugin.xml`. New tests in `CommitReactionHandlerTest`: `successful check-in triggers the committed reaction`, `failed check-in does not trigger it`, `a handler that never checks in does not trigger it`.
 
 ## 4. Push detection (optional Git dependency)
 
